@@ -1,19 +1,41 @@
 USE university_db;
 
 -- EX-1
-
+SELECT
+    first_name, last_name, name, grade
+FROM enrollments en
+INNER JOIN students s ON en.student_id  = s.id
+inner join courses co on co.id = en.course_id
+where
+    grade IS NOT NULL
 
 -- EX-2
+SELECT
+    name, CONCAT(i.first_name, ' ', i.last_name) as instructor
+FROM courses c
+INNER JOIN instructors i ON c.instructor_id = i.id
 
 
 -- EX-3
-
+SELECT first_name, last_name, name
+FROM enrollments en
+INNER JOIN students s ON en.student_id = s.id
+INNER JOIN courses c ON en.course_id = c.id
 
 -- EX-4
-
+SELECT CONCAT(s.first_name, ' ', s.last_name) student, name, CONCAT(i.first_name, ' ', i.last_name) instructor
+FROM enrollments en
+INNER JOIN students s ON en.student_id = s.id
+INNER JOIN courses c ON en.course_id = c.id
+INNER JOIN instructors i ON c.instructor_id = i.id
+WHERE grade > 8
 
 -- EX-5
-
+SELECT name, CONCAT(s.first_name, ' ', s.last_name), grade
+FROM enrollments en
+INNER JOIN students s ON en.student_id = s.id
+INNER JOIN courses c ON en.course_id = c.id
+WHERE name = 'Databases'
 
 -- EX-6
 
