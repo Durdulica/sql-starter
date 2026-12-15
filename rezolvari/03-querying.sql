@@ -38,10 +38,16 @@ INNER JOIN courses c ON en.course_id = c.id
 WHERE name = 'Databases'
 
 -- EX-6
-
+SELECT DISTINCT name
+FROM courses c
+LEFT JOIN instructors ON c.id
 
 -- EX-7
-
+SELECT CONCAT(first_name, ' ', last_name) as student, COUNT(*) as cursuri
+FROM enrollments en
+LEFT JOIN students s ON en.student_id = s.id
+LEFT JOIN courses c ON en.course_id = c.id
+GROUP BY CONCAT(first_name, ' ', last_name)
 
 -- EX-8
 

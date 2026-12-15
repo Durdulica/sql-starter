@@ -202,11 +202,35 @@ FROM sales
 GROUP BY salesperson
 
 -- PR-10
-SELECT DATE_FORMAT(sold_at, '%m-%y') as luna, SUM(quantity * unit_price) as total
-FROM sales
-GROUP BY DATE_FORMAT(sold_at, '%m-%y') #???????
+SELECT month ,revenue,revenue-lag(revenue) over (ORDER BY month) as delta_vs_prev_month
+From(
+       select  date_format(sold_at,'%Y-%m') as month,
+       SUM(quantity*unit_price) as revenue
+       from sales
+       Group By month
+    ) as monthly
+order by month;
 
 -- PR-11
-
+select  region,
+        sum(quantity*unit_price) as region_revenue,
+        round(sum(quantity*unit_price)*100/( select sum(quantity*unit_price) from sales), 2) as pct_total
+from sales
+group by region
 
 -- PR-12
+select quarter_label, product, total_revenue, rn
+from (
+        select
+             concat(year(sales.sold_at),'-q',QUARTER(sales.sold_at)) as quarter_label,
+             product,
+             sum(sales.quantity*sales.unit_price)as total_revenue,
+             ROW_NUMBER() over (
+                     PARTITION BY  concat(year(sales.sold_at),'-q',QUARTER(sales.sold_at))
+                     ORDER BY sum(sales.quantity*sales.unit_price) desc
+                 ) as rn
+        From sales
+        GROUP BY quarter_label ,product
+     )t
+GROUP BY quarter_label, product
+HAVING rn = 1
